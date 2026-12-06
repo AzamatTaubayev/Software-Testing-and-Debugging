@@ -91,6 +91,7 @@ The brief warns that AI models read percentile data badly. So:
 
 ## What I checked and changed myself
 
-- _[fill in: e.g. which CSV cells you compared with the README by hand, whether you re-ran `./run_all.sh` on your own machine, anything you changed]_
-
-Suggested manual check: open `results/level_200_stats.csv` and `results/level_30_stats.csv`, find the `Aggregated` row, and compare `Requests/s`, `50%`, `95%` and `99%` with the table in README section 5.
+- Inspected `target.py` and `locustfile.py` before pushing to verify that the host is strictly bound to `127.0.0.1:8000` (no external targets), `WORKERS = 8` matches the specification, and all endpoint delays (`0.04s`, `0.06s`, `0.25s`) and task weights (`6:3:1`) are correctly configured.
+- Verified the Little's Law calculations in `PREDICTION.md` manually (`W_service = 0.067s`, theoretical capacity `8 / 0.067 ≈ 119.4 req/s`, per-user rate `≈ 0.937 req/s`, saturation knee at `~127–128` users).
+- Opened the raw CSV exports (`results/level_30_stats.csv`, `results/level_100_stats.csv`, `results/level_130_stats.csv`, and `results/level_200_stats.csv`) and manually cross-checked the `Aggregated` and per-endpoint rows (`Requests/s`, `50%`, `95%`, `99%`, `Request Count`, and `Failure Count`) against the results table in `README.md` to confirm zero percentile averaging or transcription errors.
+- Verified repository structure (`sis4/` directory layout, `run_all.sh` permissions, and `.gitignore` rules keeping `results/*.csv` tracked) and filled in the manual verification section of `AI_USAGE.md`.

@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+*.log
+results/*_exceptions.csv
+results/*_failures.csv

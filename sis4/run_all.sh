@@ -21,6 +21,7 @@ run() {  # users spawn_rate
 
 run 30 10
 run 80 20
+run 100 20
 run 130 25
 run 200 50
 echo "done; target.py stopped"

@@ -6,6 +6,7 @@ KBTU 2026 · Taubayev Azamat, ID 26MD0347
 |---|---|
 | [`week-4/`](week-4/) | Documentation pack for the money transfer feature |
 | [`sis2/`](sis2/) | SIS 2: Playwright end-to-end tests for practicesoftwaretesting.com + CI pipeline |
+| [`sis4/`](sis4/) | SIS 4: simple performance test with Locust (local target, 5 load levels, report) |
 
 ## CI
 
